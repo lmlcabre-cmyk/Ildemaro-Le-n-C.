@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ILDEMARO LEON C. | Liderazgo Legal Empresarial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- SDK de EmailJS: Funciona con Yahoo, Gmail, Outlook, etc. -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #0f172a; 
+            --accent: #c2a35d;  
+            --bg-light: #f8fafc;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-gold { background-color: var(--accent); }
+        .text-gold { color: var(--accent); }
+        .border-gold { border-color: var(--accent); }
+        .nav-link:hover { color: var(--accent); border-bottom: 1px solid var(--accent); }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.3)), 
+                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .brand-name {
+            font-size: 2rem;
+            letter-spacing: 0.4em;
+        }
+
+        .full-width-container {
+            max-width: 96%;
+            margin: 0 auto;
+        }
+
+        #sideMenu {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(100%);
+        }
+        #sideMenu.active {
+            transform: translateX(0);
+        }
+
+        .spinner {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 2px solid #fff;
+            width: 16px;
+            height: 16px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 glass border-b border-slate-100">
+        <div class="full-width-container pt-10 pb-4">
+            <div class="flex justify-between items-center mb-8">
+                <div class="flex-shrink-0">
+                    <span class="brand-name font-serif font-bold text-gold uppercase">
+                        ILDEMARO LEON C.
+                    </span>
+                </div>
+                
+                <div class="flex items-center space-x-8">
+                    <a href="#contacto" class="hidden sm:block border border-gold text-gold px-8 py-2.5 rounded-sm font-bold text-[11px] uppercase tracking-widest hover:bg-gold hover:text-white transition duration-500">
+                        Acceso Privado
+                    </a>
+                    <button class="text-gold text-3xl focus:outline-none" onclick="toggleMenu()">
+                        <i class="fa-solid fa-bars-staggered"></i>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="hidden lg:flex justify-between items-center w-full border-t border-slate-50 pt-5 font-medium text-[13px] uppercase tracking-[0.4em] text-slate-500">
+                <a href="#inicio" class="nav-link pb-1 transition">Inicio</a>
+                <a href="#metodologia" class="nav-link pb-1 transition">Metodología</a>
+                <a href="#areas" class="nav-link pb-1 transition">Práctica</a>
+                <a href="#perfil" class="nav-link pb-1 transition">Firma</a>
+                <a href="#casos" class="nav-link pb-1 transition">Casos</a>
+                <a href="#contacto" class="nav-link pb-1 transition">Consultoría</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Menu Lateral -->
+    <div id="sideMenu" class="fixed inset-0 z-[60] bg-slate-900 text-white flex flex-col justify-center items-center space-y-8">
+        <button class="absolute top-10 right-10 text-gold text-4xl" onclick="toggleMenu()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span class="font-serif text-gold text-xl tracking-[0.5em] mb-10 uppercase">Navegación</span>
+        <a href="#inicio" onclick="toggleMenu()" class="text-2xl hover:text-gold tracking-widest uppercase font-light">Inicio</a>
+        <a href="#metodologia" onclick="toggleMenu()" class="text-2xl hover:text-gold tracking-widest uppercase font-light">Metodología</a>
+        <a href="#areas" onclick="toggleMenu()" class="text-2xl hover:text-gold tracking-widest uppercase font-light">Práctica</a>
+        <a href="#perfil" onclick="toggleMenu()" class="text-2xl hover:text-gold tracking-widest uppercase font-light">Firma</a>
+        <a href="#casos" onclick="toggleMenu()" class="text-2xl hover:text-gold tracking-widest uppercase font-light">Casos</a>
+        <a href="#contacto" onclick="toggleMenu()" class="text-2xl hover:text-gold tracking-widest uppercase font-light">Contacto</a>
+    </div>
+
+    <!-- Hero -->
+    <section id="inicio" class="relative h-screen flex items-center hero-gradient">
+        <div class="container mx-auto px-6 pt-32">
+            <div class="max-w-4xl">
+                <h4 class="text-gold font-bold uppercase text-sm tracking-[0.5em] mb-6">Boutique Legal de Alto Impacto</h4>
+                <h1 class="text-6xl md:text-8xl font-bold mb-8 leading-tight text-white">
+                    Salvaguardando el futuro corporativo.
+                </h1>
+                <p class="text-2xl mb-12 text-slate-300 leading-relaxed font-light max-w-2xl">
+                    Asesoría de élite donde la sofisticación legal se encuentra con la visión comercial de vanguardia.
+                </p>
+                <div class="flex flex-col sm:flex-row">
+                    <a href="#contacto" class="bg-gold text-white px-12 py-6 text-center font-bold uppercase text-[12px] tracking-widest hover:bg-white hover:text-slate-900 transition duration-500">
+                        Agendar Sesión Estratégica
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metodología -->
+    <section id="metodologia" class="py-32 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-20">
+                <div class="lg:w-1/2">
+                    <h2 class="text-5xl font-serif font-bold text-slate-900 mb-10 gold-underline">Protocolo de Asesoría Exclusiva</h2>
+                    <p class="text-slate-600 text-lg mb-12 leading-relaxed font-light">
+                        Entendemos que el tiempo es el activo más valioso de nuestros clientes. Nuestra metodología se basa en la anticipación proactiva y la ejecución quirúrgica de estrategias legales.
+                    </p>
+                    <div class="space-y-12">
+                        <div class="flex items-start gap-8">
+                            <span class="text-gold font-serif text-4xl">01</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 uppercase text-sm tracking-widest mb-2">Diagnóstico de Blindaje</h4>
+                                <p class="text-slate-500 font-light">Evaluación exhaustiva de vulnerabilidades estructurales y operativas.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-8">
+                            <span class="text-gold font-serif text-4xl">02</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 uppercase text-sm tracking-widest mb-2">Diseño de Ingeniería Legal</h4>
+                                <p class="text-slate-500 font-light">Creación de estructuras societarias y fiscales optimizadas para la expansión.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-8">
+                            <span class="text-gold font-serif text-4xl">03</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 uppercase text-sm tracking-widest mb-2">Gestión de Crisis Prioritaria</h4>
+                                <p class="text-slate-500 font-light">Respuesta inmediata ante contingencias regulatorias o reputacionales.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 bg-slate-50 p-20 border border-slate-100 shadow-sm">
+                    <h3 class="text-3xl font-serif font-bold mb-10 text-slate-900 italic leading-snug">"La excelencia no es un acto, sino un hábito de rigor intelectual."</h3>
+                    <p class="text-slate-500 text-lg leading-relaxed mb-12 font-light">
+                        Cada transacción y cada litigio es tratado como una pieza única de arquitectura legal. No ofrecemos servicios genéricos; construimos soluciones de autor.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Áreas de Práctica -->
+    <section id="areas" class="py-32 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-24">
+                <h2 class="text-5xl font-serif font-bold text-slate-900 mb-6">Áreas de Alta Especialidad</h2>
+                <div class="w-24 h-1 bg-gold mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-16">
+                <div class="group bg-white p-10 border border-slate-100 hover:shadow-xl transition duration-500">
+                    <h3 class="text-xl font-bold mb-5 flex items-center gap-4 text-slate-800">
+                        <span class="w-3 h-3 bg-gold rounded-full"></span>
+                        Gestión de Capital y M&A
+                    </h3>
+                    <p class="text-slate-500 leading-relaxed pl-7">Estrategias transaccionales para adquisiciones complejas y levantamiento de capital institucional.</p>
+                </div>
+                <div class="group bg-white p-10 border border-slate-100 hover:shadow-xl transition duration-500">
+                    <h3 class="text-xl font-bold mb-5 flex items-center gap-4 text-slate-800">
+                        <span class="w-3 h-3 bg-gold rounded-full"></span>
+                        Gobierno Corporativo
+                    </h3>
+                    <p class="text-slate-500 leading-relaxed pl-7">Optimización de juntas directivas y protocolos de sucesión en empresas familiares de gran escala.</p>
+                </div>
+                <div class="group bg-white p-10 border border-slate-100 hover:shadow-xl transition duration-500">
+                    <h3 class="text-xl font-bold mb-5 flex items-center gap-4 text-slate-800">
+                        <span class="w-3 h-3 bg-gold rounded-full"></span>
+                        Patrimonio Internacional
+                    </h3>
+                    <p class="text-slate-500 leading-relaxed pl-7">Estructuración legal para la preservación y transferencia eficiente de activos globales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Casos -->
+    <section id="casos" class="py-32 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-serif font-bold text-slate-900 mb-20 text-center uppercase tracking-widest">Resultados de Impacto</h2>
+            <div class="grid md:grid-cols-2 gap-px bg-slate-200 border border-slate-200">
+                <div class="bg-white p-20">
+                    <p class="text-gold font-bold text-xs uppercase tracking-widest mb-6">Sector Tecnológico</p>
+                    <h3 class="text-2xl font-bold mb-6">Reestructuración Transnacional</h3>
+                    <p class="text-slate-500 leading-relaxed font-light text-lg">Liderazgo legal en la salida a bolsa y consolidación de operaciones internacionales.</p>
+                </div>
+                <div class="bg-white p-20">
+                    <p class="text-gold font-bold text-xs uppercase tracking-widest mb-6">Energía & Retail</p>
+                    <h3 class="text-2xl font-bold mb-6">Fusión Estratégica AAA</h3>
+                    <p class="text-slate-500 leading-relaxed font-light text-lg">Asesoría en la integración de activos críticos valorados en cifras de nueve dígitos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-32 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto flex flex-col lg:flex-row gap-24">
+                <div class="lg:w-2/5">
+                    <h2 class="text-5xl font-serif font-bold mb-10 text-slate-900 leading-tight">Establezca una línea de comunicación.</h2>
+                    <p class="text-slate-500 text-xl mb-16 font-light leading-relaxed">Para consultas de carácter prioritario o solicitud de representación, por favor utilice nuestros canales directos.</p>
+                    
+                    <div class="space-y-16">
+                        <div class="group cursor-pointer">
+                            <p class="text-xs uppercase font-bold text-slate-400 tracking-[0.4em] mb-4">Canal Privado</p>
+                            <a href="mailto:ildeleoncarvallo@yahoo.com" class="text-slate-900 font-semibold text-3xl group-hover:text-gold transition font-serif">ildeleoncarvallo@yahoo.com</a>
+                        </div>
+                        <div class="group cursor-pointer">
+                            <p class="text-xs uppercase font-bold text-slate-400 tracking-[0.4em] mb-4">Asistencia Ejecutiva</p>
+                            <a href="tel:+584122639249" class="text-slate-900 font-semibold text-3xl group-hover:text-gold transition font-serif">+58 412 2639249</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-3/5 bg-white p-20 shadow-2xl border-t-4 border-gold">
+                    <form id="contactForm" class="space-y-16">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                            <div class="relative">
+                                <input type="text" name="user_name" id="user_name" class="w-full border-b border-slate-200 py-4 focus:border-gold outline-none transition bg-transparent text-lg" required>
+                                <label for="user_name" class="absolute left-0 top-4 text-slate-400 text-xs uppercase tracking-widest pointer-events-none transition-all">Nombre y Apellido</label>
+                            </div>
+                            <div class="relative">
+                                <input type="text" name="user_corp" id="user_corp" class="w-full border-b border-slate-200 py-4 focus:border-gold outline-none transition bg-transparent text-lg" required>
+                                <label for="user_corp" class="absolute left-0 top-4 text-slate-400 text-xs uppercase tracking-widest pointer-events-none transition-all">Corporación</label>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <input type="email" name="user_email" id="user_email" class="w-full border-b border-slate-200 py-4 focus:border-gold outline-none transition bg-transparent text-lg" required>
+                            <label for="user_email" class="absolute left-0 top-4 text-slate-400 text-xs uppercase tracking-widest pointer-events-none transition-all">Correo Electrónico de Contacto</label>
+                        </div>
+                        <div class="relative">
+                            <textarea name="message" id="message" class="w-full border-b border-slate-200 py-4 focus:border-gold outline-none transition bg-transparent text-lg" rows="3" required></textarea>
+                            <label for="message" class="absolute left-0 top-4 text-slate-400 text-xs uppercase tracking-widest pointer-events-none transition-all">Naturaleza de la Consulta</label>
+                        </div>
+                        <button type="submit" id="submitBtn" class="w-full bg-slate-900 text-white py-8 font-bold uppercase text-[12px] tracking-[0.5em] hover:bg-gold transition duration-500 flex items-center justify-center">
+                            <span id="btnText">Enviar Consulta Estratégica</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-24 border-t border-slate-100">
+        <div class="full-width-container px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-16">
+                <div>
+                    <span class="text-3xl font-serif font-bold text-gold uppercase tracking-[0.4em]">
+                        ILDEMARO LEON C.
+                    </span>
+                </div>
+                <div class="text-xs text-slate-400 uppercase tracking-widest">
+                    &copy; 2026 Propiedad Intelectual de ILDEMARO LEON C.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // Nota: El abogado debe conectar su Yahoo Mail en emailjs.com y poner su Llave Pública aquí
+            emailjs.init("YOUR_PUBLIC_KEY");
+        })();
+
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            btnText.innerHTML = '<span class="spinner"></span> Transmitiendo a la Bandeja de Yahoo...';
+
+            const templateParams = {
+                from_name: document.getElementById('user_name').value,
+                from_corp: document.getElementById('user_corp').value,
+                from_email: document.getElementById('user_email').value,
+                message: document.getElementById('message').value,
+                to_name: "Ildemaro León C."
+            };
+
+            // Aquí se usan los IDs de Servicio y Plantilla que EmailJS da al conectar Yahoo
+            emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+                .then(function() {
+                    mostrarAlerta("Consulta Enviada", "El mensaje ha sido entregado exitosamente a la bandeja de Yahoo del Dr. León.");
+                    contactForm.reset();
+                    resetLabels();
+                }, function(error) {
+                    console.error("Error EmailJS:", error);
+                    mostrarAlerta("Aviso de Sistema", "No se pudo establecer conexión. Asegúrese de haber configurado los IDs de Yahoo en EmailJS.");
+                })
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    btnText.innerHTML = 'Enviar Consulta Estratégica';
+                });
+        });
+
+        function mostrarAlerta(titulo, mensaje) {
+            const box = document.createElement('div');
+            box.className = 'fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-slate-900 text-white p-16 text-center shadow-2xl z-[100] border border-gold max-w-lg w-[90%]';
+            box.innerHTML = `
+                <h3 class="font-serif text-2xl mb-4 text-gold uppercase tracking-widest">${titulo}</h3>
+                <p class="text-slate-400 mb-8 text-sm tracking-widest uppercase">${mensaje}</p>
+                <button onclick="this.parentElement.remove()" class="text-gold border border-gold px-8 py-2 hover:bg-gold hover:text-white transition uppercase text-[10px] tracking-widest">Cerrar</button>
+            `;
+            document.body.appendChild(box);
+            setTimeout(() => { if(box) box.remove(); }, 6000);
+        }
+
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.nextElementSibling.style.top = '-20px';
+                input.nextElementSibling.style.fontSize = '10px';
+                input.nextElementSibling.style.color = '#c2a35d';
+            });
+            input.addEventListener('blur', () => {
+                if (input.value === '') {
+                    input.nextElementSibling.style.top = '16px';
+                    input.nextElementSibling.style.fontSize = '12px';
+                    input.nextElementSibling.style.color = '#94a3b8';
+                }
+            });
+        });
+
+        function resetLabels() {
+            inputs.forEach(input => {
+                input.nextElementSibling.style.top = '16px';
+                input.nextElementSibling.style.fontSize = '12px';
+                input.nextElementSibling.style.color = '#94a3b8';
+            });
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('sideMenu');
+            menu.classList.toggle('active');
+            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : 'auto';
+        }
+    </script>
+</body>
+</html>
